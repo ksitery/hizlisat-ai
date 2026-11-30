@@ -1,51 +1,38 @@
-# 🏷️ HızlıSat AI — İkinci El İlan ve Fiyatlandırma Asistanı
+# 🏷️ HızlıSat AI — Yapay Zeka Destekli İkinci El İlan & Fiyat Asistanı
 
-**HızlıSat AI**, Dolap, Gardrops, Sahibinden ve Letgo gibi ikinci el satış platformlarında ürün satan kullanıcıların yalnızca bir ürün fotoğrafı yükleyerek saniyeler içinde piyasa analizi, fiyat önerisi, algoritma uyumlu başlıklar ve ikna edici ilan açıklamaları oluşturmasını sağlayan yapay zeka destekli bir web uygulamasıdır.
+**HızlıSat AI**; Dolap, Gardrops, Sahibinden ve Letgo gibi ikinci el satış platformları için ürün fotoğraflarından saniyeler içinde piyasa fiyatı, kargo paket boyutu ve satışa hazır ilan metni üreten ücretsiz bir yapay zeka asistanıdır.
 
-🔗 **Canlı Uygulama:** [hizlisat-ai.streamlit.app](https://hizlisat-ai.streamlit.app)
-
----
-
-## 📸 Uygulama Ekran Görüntüleri
-
-| Ürün Yükleme ve Detay Girişi | Yapay Zeka İlan Paketi ve Revizyon |
-| :---: | :---: |
-| ![Ana Ekran](screenshots/ana-ekran.png) | ![İlan Sonucu](screenshots/ilan-sonuc.png) |
+🔗 **Canlı Uygulama:** [hizlisat-ai.streamlit.app](https://hizlisat-ai.streamlit.app/)
 
 ---
 
 ## ✨ Öne Çıkan Özellikler
 
-* **Hibrit ve Kesintisiz Yapay Zeka Mimarisi:** Birincil motor olarak **Groq Vision / Llama** modellerini kullanarak ultra hızlı (1–2 saniye) yanıt üretir; yoğunluk veya kota durumunda kullanıcıya hata yansıtmadan otomatik olarak **Google Gemini** yedek motoruna ve çoklu API anahtarı havuzuna geçiş yapar.
-* **Canlı Akış (Streaming) Deneyimi:** Tüm ilan paketi kelime kelime gerçek zamanlı olarak ekrana akar; kullanıcı yanıtın tamamlanmasını beklemeden çıktıyı okumaya başlar.
-* **Akıllı Görsel Optimizasyonu:** Yüklenen fotoğraflar sunucu tarafında `Pillow` ile otomatik olarak `512x512` JPEG formatına dönüştürülüp sıkıştırılır; mobil bağlantılarda dahi düşük gecikme sağlar.
-* **İsteğe Bağlı Detay Girişi:** Fotoğraftan net anlaşılamayan marka, model, beden veya teknik özellikler açılır menü üzerinden girilerek fiyat ve başlık isabeti artırılabilir.
-* **İnteraktif İlan Revizyonu:** Oluşturulan ilan üzerinde kullanıcının doğal dilde yazdığı değişiklik taleplerine (*"Fiyatı düşür"*, *"Öğrenciye uygun olduğunu vurgula"* vb.) göre ilan anında yeniden düzenlenir.
-* **Dahili Geri Bildirim Sistemi:** Kullanıcıların deneyim puanı ve geliştirme önerilerini doğrudan geliştiriciye iletebildiği entegre iletişim modülü içerir.
+* **Çoklu Fotoğraf Analizi (En Fazla 3 Görsel):** Ürünün ön yüzü, marka/beden etiketi ve varsa kusur detayını aynı anda analiz ederek isabetli fiyat ve durum tespiti yapar.
+* **Fiyat ve Kargo Boyutu Tahmini:** 24–48 saatlik hızlı satış fiyatı, pazarlık paylı ideal piyasa fiyatı ve tahmini kargo paket boyutunu (*Küçük / Orta / Büyük Paket*) hesaplar.
+* **Hibrit AI ve Kesintisiz Akış (Auto-Resume):** Düşük gecikme için birincil motor olarak **Groq Vision / Llama**, yedekte **Google Gemini** modellerini kullanır. Bağlantı kesilirse yanıtı baştan başlatmadan kaldığı kelimeden otomatik tamamlar.
+* **Tek Tıkla Kopyalama Kutuları:** Üretilen ilan başlığı, açıklama ve etiketleri Markdown işaretlerinden arındırılmış şekilde tek dokunuşla kopyalanabilir kutular halinde sunar.
+* **Hızlı Revizyon ve Doğal Dil Düzenleme:** *"Fiyatı %15 Düşür"*, *"Pazarlık Ekle"*, *"Daha Kısa Yaz"* butonlarıyla veya özel komutlarla mevcut ilanı anında günceller.
+* **7/24 Aktif Altyapı:** GitHub Actions ve Playwright tabanlı zamanlanmış görev (`keep_alive.yml`) ile ücretsiz bulut sunucusunun uyku moduna geçmesini önler.
+
+---
+
+## 📸 Ekran Görüntüleri
+
+### Ana Ekran ve Çoklu Fotoğraf Yükleme
+![HızlıSat AI Ana Ekran](assets/ana-ekran.png)
+
+### Fiyat Analizi ve Tek Tıkla Kopyalama
+![HızlıSat AI İlan Sonucu](assets/sonuc-ekrani.png)
 
 ---
 
 ## 🛠️ Kullanılan Teknolojiler
 
-* **Dil & Arayüz:** Python 3, Streamlit (`write_stream`, `st.form`, `session_state`)
-* **Yapay Zeka & Görüş Modelleri:** Groq API (Llama Vision & Text), Google GenAI SDK (`gemini-3.5-flash-lite`, `gemini-3.8-flash`)
-* **Görüntü İşleme:** Pillow (PIL)
-* **Dağıtım (Deployment):** GitHub + Streamlit Community Cloud (0 TL sunucu maliyeti)
-
----
-
-## 📂 Proje Yapısı
-
-```text
-hizlisat-ai/
-├── screenshots/
-│   ├── ana-ekran.png   # Ürün yükleme ve detay giriş ekranı
-│   └── ilan-sonuc.png  # Yapay zeka ilan çıktısı ve revizyon alanı
-├── app.py              # Streamlit kullanıcı arayüzü, canlı akış, ilan revizyonu ve geri bildirim formu
-├── analyzer.py         # Görsel sıkıştırma, Groq + Gemini hibrit motoru ve otomatik yedekleme mantığı
-├── requirements.txt    # Proje bağımlılıkları
-└── README.md           # Proje dokümantasyonu
-```
+* **Arayüz & Tema:** Python, Streamlit (Özel aydınlık tema yapılandırması ve CSS)
+* **Yapay Zeka Motorları:** Groq API (`llama-4-scout-17b`, `llama-3.3-70b-versatile`) & Google GenAI SDK (`gemini-3.5-flash-lite`, `gemini-3.8-flash`)
+* **Görsel İşleme:** Pillow (Otomatik RGB dönüşümü ve `512x512` JPEG optimizasyonu)
+* **Otomasyon & Geri Bildirim:** GitHub Actions + Playwright, Formspree API
 
 ---
 
@@ -57,18 +44,17 @@ hizlisat-ai/
    cd hizlisat-ai
    ```
 
-2. **Sanal ortam oluşturun ve bağımlılıkları yükleyin:**
+2. **Gerekli paketleri yükleyin:**
    ```bash
-   python -m venv venv
-   source venv/bin/activate  # Windows: venv\Scripts\activate
    pip install -r requirements.txt
    ```
 
-3. **Ortam değişkenlerini (`.env`) tanımlayın:**
-   ```toml
-   GROQ_API_KEY="gsk_..."
-   GEMINI_API_KEYS="AIzaSy..."
-   FEEDBACK_URL="[https://formspree.io/f/](https://formspree.io/f/)..." # İsteğe bağlı
+3. **Ortam değişkenlerini tanımlayın:**
+   Ana dizinde `.env` dosyası oluşturup API anahtarlarınızı ekleyin:
+   ```env
+   GROQ_API_KEY=gsk_...
+   GEMINI_API_KEYS=AIza...
+   FEEDBACK_URL=[https://formspree.io/f/](https://formspree.io/f/)...
    ```
 
 4. **Uygulamayı başlatın:**

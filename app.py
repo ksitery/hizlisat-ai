@@ -12,6 +12,89 @@ st.set_page_config(
     layout="centered"
 )
 
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background: linear-gradient(180deg, #ECFDF5 0%, #F8FAFC 32%, #F6FBF9 100%);
+    }
+    .hero-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 65%, #EFF6FF 100%);
+        border: 1px solid #A7F3D0;
+        border-radius: 18px;
+        padding: 1.35rem 1.4rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08);
+    }
+    .hero-badge {
+        display: inline-block;
+        background-color: #D1FAE5;
+        color: #065F46;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        margin-bottom: 0.55rem;
+    }
+    .hero-title {
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: #0F172A;
+        margin: 0 0 0.35rem 0;
+        line-height: 1.2;
+    }
+    .hero-subtitle {
+        font-size: 0.96rem;
+        color: #475569;
+        margin: 0;
+        line-height: 1.5;
+    }
+    [data-testid="stForm"], [data-testid="stExpander"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+    [data-testid="stFileUploaderDropzone"] {
+        background-color: #F0FDF4;
+        border: 1.5px dashed #34D399;
+        border-radius: 14px;
+    }
+    button[kind="primary"], button[kind="primaryFormSubmit"] {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+        transition: all 0.2s ease !important;
+    }
+    button[kind="primary"]:hover, button[kind="primaryFormSubmit"]:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35) !important;
+    }
+    button[kind="secondary"], button[kind="secondaryFormSubmit"] {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 12px !important;
+        font-weight: 500 !important;
+    }
+    button[kind="secondary"]:hover, button[kind="secondaryFormSubmit"]:hover {
+        border-color: #10B981 !important;
+        background-color: #ECFDF5 !important;
+        color: #065F46 !important;
+    }
+    [data-testid="stCode"] {
+        background-color: #F0FDF4 !important;
+        border: 1px solid #A7F3D0 !important;
+        border-radius: 12px !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 if "generated_ad" not in st.session_state:
     st.session_state.generated_ad = None
 if "last_platform" not in st.session_state:
@@ -55,11 +138,17 @@ def _extract_copy_sections(ad_text: str) -> dict[str, str]:
     return sections
 
 
-# --- ANA EKRAN ---
-st.title("🏷️ HızlıSat AI")
-st.caption("Ürünün fotoğrafını yükle; yapay zeka saniyeler içinde ideal satış fiyatını, kargo boyutunu, başlıkları ve açıklamayı ücretsiz hazırlasın.")
-
-st.divider()
+# --- ANA EKRAN BAŞLIK KARTI ---
+st.markdown(
+    """
+    <div class="hero-card">
+        <div class="hero-badge">✨ Ücretsiz Yapay Zeka İlan & Fiyat Asistanı</div>
+        <h1 class="hero-title">🏷️ HızlıSat AI</h1>
+        <p class="hero-subtitle">Ürünün fotoğrafını yükle; saniyeler içinde ideal satış fiyatını, kargo paket boyutunu, dikkat çekici başlıkları ve açıklamayı tek tıkla hazırla.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 uploaded_files = st.file_uploader(
     "Ürün Fotoğrafı Yükle (En fazla 3 fotoğraf – JPG, PNG, WEBP)",
